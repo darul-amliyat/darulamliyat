@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#080d19" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://dfgtjydollljhijgtunq.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self';"
+  />
+  <title>دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن</title>
+  <style>
+    :root {
+      --bg: #080d19;
+      --card: #111827;
+      --card2: #0b1120;
+      --border: #24324d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #ef4444;
+      --indigo: #6366f1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #06281e 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 64px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 21px; letter-spacing: 0.3px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #6ee7b7;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      min-height: 44px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--emerald); }
+    label.remember-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 0;
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      user-select: none;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      flex-shrink: 0;
+      padding: 0;
+      margin: 0;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .remember-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--emerald); color: #032218; }
+    .btn-amber { background: var(--amber); color: #1e1202; }
+    .btn-whatsapp { background: #22c55e; color: #032218; }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .btn-ghost { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .b-emerald { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .b-amber { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .b-indigo { background: rgba(99,102,241,0.18); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.35); }
+    .b-rose { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .generated-box {
+      margin-top: 14px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.45);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .generated-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .code-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #6ee7b7;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #1e293b;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .actions-cell { display: flex; gap: 6px; flex-wrap: wrap; }
+    .header-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      direction: ltr;
+      background: #0f172a;
+      border: 1.5px solid rgba(16, 185, 129, 0.6);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.14);
+    }
+    .lang-opt {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-height: 36px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-opt.active {
+      background: var(--emerald);
+      color: #032218;
+    }
+    .ltr-isolate { direction: ltr; unicode-bidi: isolate; }
+    [dir="rtl"] body {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', Tahoma, system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    [dir="rtl"] th, [dir="rtl"] td { text-align: right; }
+    .status-msg { margin-top: 10px; font-size: 13px; min-height: 18px; }
+    .hidden { display: none !important; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tabs .btn { flex: 1; }
+    .search-input { max-width: 300px; }
+
+    @media (max-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-input { max-width: 100%; }
+      .generated-box { flex-direction: column; align-items: stretch; }
+      .generated-actions .btn { flex: 1; }
+      table, thead, tbody, tr, td { display: block; width: 100%; }
+      thead { display: none; }
+      tbody tr {
+        background: var(--card2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid #172136;
+        padding: 8px 2px;
+        text-align: right;
+        word-break: break-word;
+      }
+      [dir="rtl"] tbody td { text-align: left; }
+      tbody td:last-child {
+        border-bottom: none;
+        padding-top: 10px;
+        display: block;
+      }
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: var(--muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      [dir="rtl"] tbody td::before { text-align: right; }
+      tbody td:last-child::before { display: none; }
+      .actions-cell { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+      .actions-cell .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1 data-i18n="title">دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن</h1>
+        <div class="sub" data-i18n="subtitle">اسٹوڈنٹ خریداری منظوری کوڈز، ہمیشہ مفت اسٹوڈنٹ پاسز بنائیں اور ڈیوائسز کا انتظام کریں۔</div>
+      </div>
+      <div class="header-actions">
+        <div id="langSwitch" class="lang-switch notranslate" role="group" aria-label="Language" translate="no">
+          <button id="langUrBtn" type="button" class="lang-opt active" data-lang="ur" aria-pressed="true">اردو</button>
+          <button id="langEnBtn" type="button" class="lang-opt" data-lang="en" aria-pressed="false">English</button>
+        </div>
+        <button id="logoutBtn" type="button" class="btn btn-ghost hidden" data-i18n="signOut">سائن آؤٹ کریں</button>
+      </div>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div id="loginCard" class="card">
+      <form id="loginForm" method="post" action="#dashboard" autocomplete="on">
+        <div class="grid">
+          <div>
+            <label for="adminUsername" data-i18n="adminUsernameLabel">ایڈمن اکاؤنٹ</label>
+            <input
+              id="adminUsername"
+              type="text"
+              name="username"
+              dir="ltr"
+              value="darul-amliyat-admin"
+              autocomplete="username"
+              readonly
+              required
+            />
+          </div>
+          <div>
+            <label for="adminSecret" data-i18n="adminPasswordLabel">ایڈمن پاس ورڈ</label>
+            <input id="adminSecret" name="password" type="password" dir="ltr" autocomplete="current-password" required placeholder="اپنا ایڈمن پاس ورڈ درج کریں" data-i18n-placeholder="adminPasswordPlaceholder" />
+          </div>
+        </div>
+        <div>
+          <label for="rememberPassword" class="remember-row">
+            <input id="rememberPassword" type="checkbox" />
+            <span data-i18n="rememberPassword">اس ڈیوائس پر پاس ورڈ محفوظ کریں</span>
+          </label>
+          <div class="remember-hint" data-i18n="rememberHint">صرف ذاتی ڈیوائس کے لیے — مشترکہ فون یا کمپیوٹر پر منتخب نہ کریں۔</div>
+        </div>
+        <div style="margin-top: 10px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <button id="loginBtn" type="submit" class="btn btn-primary" style="min-width:140px;" data-i18n="signIn">سائن ان کریں</button>
+          <span id="loginStatus" class="status-msg" style="margin:0;"></span>
+        </div>
+      </form>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statActiveCodes">Active Codes</div>
+          <div id="statActiveCodes" class="stat-value ltr-isolate">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statTotalUses">Total Redemptions</div>
+          <div id="statTotalUses" class="stat-value ltr-isolate">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statApprovedDevices">Approved Devices</div>
+          <div id="statApprovedDevices" class="stat-value ltr-isolate">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statActivePasses">Active Passes</div>
+          <div id="statActivePasses" class="stat-value ltr-isolate">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px; font-size:17px;" data-i18n="generateHeading">Generate Student Code</h2>
+        <div class="grid">
+          <div>
+            <label for="codeType" data-i18n="codeTypeLabel">Code Type</label>
+            <select id="codeType">
+              <option value="pay_gate" data-i18n="typePayGate">Student Purchase Approval (Unlock 1M/6M/12M Plans)</option>
+              <option value="free_forever" data-i18n="typeFreeForever">Free Forever Student Pass (No Payment Needed)</option>
+              <option value="timed_free" data-i18n="typeTimedFree">Timed Free Access (N Days)</option>
+            </select>
+          </div>
+          <div>
+            <label for="studentLabel" data-i18n="studentNoteLabel">Student Name / Batch Note (Optional)</label>
+            <input id="studentLabel" type="text" placeholder="e.g. Tariq Mahmood - Batch 5" data-i18n-placeholder="studentNotePlaceholder" />
+          </div>
+          <div>
+            <label for="maxUses" data-i18n="maxUsesLabel">Max Devices Allowed</label>
+            <input id="maxUses" type="number" dir="ltr" min="1" max="1000" value="1" />
+          </div>
+          <div id="durationDaysWrap" class="hidden">
+            <label for="durationDays" data-i18n="durationLabel">Access Duration (Days)</label>
+            <input id="durationDays" type="number" dir="ltr" min="1" max="3650" value="30" />
+          </div>
+          <div>
+            <label for="customCode" data-i18n="customCodeLabel">Custom Code (Leave blank for random)</label>
+            <input id="customCode" type="text" dir="ltr" class="notranslate" translate="no" placeholder="e.g. DA-STUDENT-01" data-i18n-placeholder="customCodePlaceholder" />
+          </div>
+        </div>
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button id="createBtn" type="button" class="btn btn-primary" data-i18n="generateBtn">Generate Code</button>
+          <button id="refreshBtn" type="button" class="btn btn-ghost" data-i18n="refreshBtn">Refresh Lists</button>
+          <span id="actionStatus" class="status-msg" style="margin:0;"></span>
+        </div>
+
+        <div id="generatedBox" class="generated-box hidden">
+          <div>
+            <div style="font-size:11px; color:#a7f3d0; font-weight:700; text-transform:uppercase;" data-i18n="generatedCodeLabel">Generated Code</div>
+            <div id="generatedCodeText" class="code-text ltr-isolate notranslate" translate="no"></div>
+          </div>
+          <div class="generated-actions">
+            <button id="copyGeneratedBtn" type="button" class="btn btn-amber" data-i18n="copyCode">Copy Code</button>
+            <a id="shareWhatsappBtn" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer" data-i18n="shareWhatsapp">Share on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button id="tabCodesBtn" type="button" class="btn btn-primary" data-i18n="tabCodes">Student Codes</button>
+        <button id="tabDevicesBtn" type="button" class="btn btn-ghost" data-i18n="tabDevices">Student Devices</button>
+      </div>
+
+      <div id="codesSection" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0; font-size:17px;" data-i18n="issuedCodesHeading">Issued Codes</h2>
+          <input id="codeSearch" class="search-input" type="search" placeholder="Search code or student name..." data-i18n-placeholder="codeSearchPlaceholder" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colCode">Code</th>
+                <th data-i18n="colType">Type</th>
+                <th data-i18n="colStudent">Student / Note</th>
+                <th data-i18n="colUses">Uses</th>
+                <th data-i18n="colStatus">Status</th>
+                <th data-i18n="colAction">Action</th>
+              </tr>
+            </thead>
+            <tbody id="codesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="devicesSection" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0; font-size:17px;" data-i18n="registeredDevicesHeading">Registered Devices</h2>
+          <input id="deviceSearch" class="search-input" type="search" placeholder="Search device ID or code..." data-i18n-placeholder="deviceSearchPlaceholder" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colDeviceId">Device ID</th>
+                <th data-i18n="colStatus">Status</th>
+                <th data-i18n="colSource">Source / Code</th>
+                <th data-i18n="colApproved">Purchase Approved</th>
+                <th data-i18n="colLastSeen">Last Seen</th>
+                <th data-i18n="colActions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="devicesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://dfgtjydollljhijgtunq.supabase.co';
+    const SECRET_KEY = 'da_admin_secret_session';
+    const REMEMBERED_SECRET_KEY = 'da_admin_remember_secret';
+    const LANG_KEY = 'da_admin_lang';
+    const I18N = {
+      en: {
+        pageTitle: 'Darul Amliyat — Student Access Admin',
+        title: 'Darul Amliyat — Student Access Admin',
+        subtitle: 'Generate Student Purchase Approval Codes, Free-Forever Student Passes & manage devices.',
+        signOut: 'Sign Out',
+        adminUsernameLabel: 'Admin Account',
+        adminPasswordLabel: 'Admin Password',
+        adminPasswordPlaceholder: 'Enter your admin password',
+        rememberPassword: 'Save password on this device',
+        rememberHint: 'Personal devices only — do not check on shared phones or PCs.',
+        signIn: 'Sign In',
+        statActiveCodes: 'Active Codes',
+        statTotalUses: 'Total Redemptions',
+        statApprovedDevices: 'Approved Devices',
+        statActivePasses: 'Active Passes',
+        generateHeading: 'Generate Student Code',
+        codeTypeLabel: 'Code Type',
+        typePayGate: 'Student Purchase Approval (Unlock 1M/6M/12M Plans)',
+        typeFreeForever: 'Free Forever Student Pass (No Payment Needed)',
+        typeTimedFree: 'Timed Free Access (Custom Days)',
+        studentNoteLabel: 'Student Name / Batch Note (Optional)',
+        studentNotePlaceholder: 'e.g. Tariq Mahmood - Batch 5',
+        maxUsesLabel: 'Max Devices Allowed',
+        durationLabel: 'Access Duration (Days)',
+        customCodeLabel: 'Custom Code (Leave blank for random)',
+        customCodePlaceholder: 'e.g. DA-STUDENT-01',
+        generateBtn: 'Generate Code',
+        refreshBtn: 'Refresh Lists',
+        generatedCodeLabel: 'Generated Code',
+        copyCode: 'Copy Code',
+        shareWhatsapp: 'Share on WhatsApp',
+        tabCodes: 'Student Codes',
+        tabDevices: 'Student Devices',
+        issuedCodesHeading: 'Issued Codes',
+        codeSearchPlaceholder: 'Search code or student name...',
+        colCode: 'Code',
+        colType: 'Type',
+        colStudent: 'Student / Note',
+        colUses: 'Uses',
+        colStatus: 'Status',
+        colAction: 'Action',
+        registeredDevicesHeading: 'Registered Devices',
+        deviceSearchPlaceholder: 'Search device ID or code...',
+        colDeviceId: 'Device ID',
+        colSource: 'Source / Code',
+        colApproved: 'Purchase Approved',
+        colLastSeen: 'Last Seen',
+        colActions: 'Actions',
+        connecting: 'Connecting...',
+        loading: 'Loading...',
+        generating: 'Generating...',
+        codeCreated: 'Code created!',
+        missingCredentials: 'Enter Admin Password.',
+        copiedPrefix: 'Copied ',
+        confirmDisableCode: 'Disable this code and revoke access on all linked devices?',
+        confirmRevokeDevice: 'Revoke access for device ',
+        confirmFreeForeverDevice: 'Grant permanent free access to device ',
+        questionMark: '?',
+        errUnauthorized: 'Incorrect password. Please try again.',
+        errLockedOut: 'Too many failed attempts. Try again in 15 minutes.',
+        errDuplicateCode: 'This code already exists.',
+        errInvalidCode: 'Custom code must be at least 4 letters or numbers.',
+        badgeFreeForever: 'Free Forever',
+        badgeTimedFreeSuffix: 'd Free',
+        badgePayGate: 'Purchase Approval',
+        badgeActive: 'Active',
+        badgeDisabled: 'Disabled',
+        btnDisableRevoke: 'Disable & Revoke',
+        btnReenable: 'Re-enable',
+        noCodes: 'No student codes found.',
+        statusRevoked: 'revoked',
+        statusFree: 'free',
+        statusStudent: 'student',
+        statusPaid: 'paid',
+        sourceStudentCode: 'Student Code',
+        sourcePlayBilling: 'Google Play',
+        sourceWhitelist: 'Admin Grant',
+        sourceNone: 'None',
+        yes: 'Yes',
+        no: 'No',
+        btnFreeForever: 'Free Forever',
+        btnApprovePay: 'Approve Pay',
+        btnRevoke: 'Revoke',
+        noDevices: 'No devices found.',
+      },
+      ur: {
+        pageTitle: 'دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن',
+        title: 'دارالعملیات — اسٹوڈنٹ ایکسیس ایڈمن',
+        subtitle: 'اسٹوڈنٹ خریداری منظوری کوڈز، ہمیشہ مفت اسٹوڈنٹ پاسز بنائیں اور ڈیوائسز کا انتظام کریں۔',
+        signOut: 'سائن آؤٹ کریں',
+        adminUsernameLabel: 'ایڈمن اکاؤنٹ',
+        adminPasswordLabel: 'ایڈمن پاس ورڈ',
+        adminPasswordPlaceholder: 'اپنا ایڈمن پاس ورڈ درج کریں',
+        rememberPassword: 'اس ڈیوائس پر پاس ورڈ محفوظ کریں',
+        rememberHint: 'صرف ذاتی ڈیوائس کے لیے — مشترکہ فون یا کمپیوٹر پر منتخب نہ کریں۔',
+        signIn: 'سائن ان کریں',
+        statActiveCodes: 'فعال کوڈز',
+        statTotalUses: 'کل استعمال',
+        statApprovedDevices: 'منظور شدہ ڈیوائسز',
+        statActivePasses: 'فعال پاسز',
+        generateHeading: 'نیا اسٹوڈنٹ کوڈ بنائیں',
+        codeTypeLabel: 'کوڈ کی قسم',
+        typePayGate: 'اسٹوڈنٹ خریداری منظوری (1، 6 اور 12 ماہ کے پلانز کھولیں)',
+        typeFreeForever: 'ہمیشہ کے لیے مفت اسٹوڈنٹ پاس (ادائیگی کے بغیر)',
+        typeTimedFree: 'محدود مدت کی مفت رسائی (دنوں کے حساب سے)',
+        studentNoteLabel: 'طالب علم کا نام / بیچ نوٹ (اختیاری)',
+        studentNotePlaceholder: 'مثلاً طارق محمود - بیچ 5',
+        maxUsesLabel: 'زیادہ سے زیادہ ڈیوائسز',
+        durationLabel: 'رسائی کی مدت (دن)',
+        customCodeLabel: 'اپنی مرضی کا کوڈ (خودکار کوڈ کے لیے خالی چھوڑیں)',
+        customCodePlaceholder: 'مثلاً DA-STUDENT-01',
+        generateBtn: 'کوڈ بنائیں',
+        refreshBtn: 'فہرست تازہ کریں',
+        generatedCodeLabel: 'تیار کردہ کوڈ',
+        copyCode: 'کوڈ کاپی کریں',
+        shareWhatsapp: 'واٹس ایپ پر شیئر کریں',
+        tabCodes: 'اسٹوڈنٹ کوڈز',
+        tabDevices: 'اسٹوڈنٹ ڈیوائسز',
+        issuedCodesHeading: 'جاری کردہ کوڈز',
+        codeSearchPlaceholder: 'کوڈ یا طالب علم کا نام تلاش کریں...',
+        colCode: 'کوڈ',
+        colType: 'قسم',
+        colStudent: 'طالب علم / نوٹ',
+        colUses: 'استعمال',
+        colStatus: 'حالت',
+        colAction: 'عمل',
+        registeredDevicesHeading: 'رجسٹرڈ ڈیوائسز',
+        deviceSearchPlaceholder: 'ڈیوائس آئی ڈی یا کوڈ تلاش کریں...',
+        colDeviceId: 'ڈیوائس آئی ڈی',
+        colSource: 'ذریعہ / کوڈ',
+        colApproved: 'خریداری منظور',
+        colLastSeen: 'آخری سرگرمی',
+        colActions: 'اقدامات',
+        connecting: 'رابطہ ہو رہا ہے...',
+        loading: 'لوڈ ہو رہا ہے...',
+        generating: 'کوڈ بنایا جا رہا ہے...',
+        codeCreated: 'کوڈ بن گیا!',
+        missingCredentials: 'ایڈمن پاس ورڈ درج کریں۔',
+        copiedPrefix: 'کاپی ہو گیا: ',
+        confirmDisableCode: 'کیا آپ اس کوڈ کو بند کر کے تمام منسلک ڈیوائسز کی رسائی ختم کرنا چاہتے ہیں؟',
+        confirmRevokeDevice: 'کیا آپ اس ڈیوائس کی رسائی ختم کرنا چاہتے ہیں: ',
+        confirmFreeForeverDevice: 'کیا آپ اس ڈیوائس کو ہمیشہ کے لیے مفت رسائی دینا چاہتے ہیں: ',
+        questionMark: '؟',
+        errUnauthorized: 'غلط پاس ورڈ۔ دوبارہ کوشش کریں۔',
+        errLockedOut: 'بہت زیادہ غلط کوششیں۔ 15 منٹ بعد دوبارہ کوشش کریں۔',
+        errDuplicateCode: 'یہ کوڈ پہلے سے موجود ہے۔',
+        errInvalidCode: 'اپنی مرضی کا کوڈ کم از کم 4 حروف یا نمبروں پر مشتمل ہونا چاہیے۔',
+        badgeFreeForever: 'ہمیشہ مفت',
+        badgeTimedFreeSuffix: ' دن مفت',
+        badgePayGate: 'خریداری منظوری',
+        badgeActive: 'فعال',
+        badgeDisabled: 'غیر فعال',
+        btnDisableRevoke: 'بند کریں اور منسوخ کریں',
+        btnReenable: 'دوبارہ فعال کریں',
+        noCodes: 'کوئی اسٹوڈنٹ کوڈ نہیں ملا۔',
+        statusRevoked: 'منسوخ',
+        statusFree: 'مفت',
+        statusStudent: 'اسٹوڈنٹ',
+        statusPaid: 'ادائیگی شدہ',
+        sourceStudentCode: 'اسٹوڈنٹ کوڈ',
+        sourcePlayBilling: 'گوگل پلے',
+        sourceWhitelist: 'ایڈمن پاس',
+        sourceNone: 'کوئی نہیں',
+        yes: 'ہاں',
+        no: 'نہیں',
+        btnFreeForever: 'ہمیشہ مفت',
+        btnApprovePay: 'ادائیگی منظور کریں',
+        btnRevoke: 'منسوخ کریں',
+        noDevices: 'کوئی ڈیوائس نہیں ملی۔',
+      },
+    };
+    function safeStorageGet(type, key) {
+      try { return window[type].getItem(key) || ''; } catch { return ''; }
+    }
+    function safeStorageSet(type, key, val) {
+      try { window[type].setItem(key, val); } catch {}
+    }
+    function safeStorageRemove(type, key) {
+      try { window[type].removeItem(key); } catch {}
+    }
+
+    let currentLang = safeStorageGet('localStorage', LANG_KEY) === 'en' ? 'en' : 'ur';
+    let state = { codes: [], devices: [] };
+    let activeTab = 'codes';
+    let lastLoadedSearch = '';
+    let searchTimer = null;
+
+    function $(id) { return document.getElementById(id); }
+    function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key; }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+      document.title = t('pageTitle');
+      const isUr = currentLang === 'ur';
+      $('langUrBtn').classList.toggle('active', isUr);
+      $('langEnBtn').classList.toggle('active', !isUr);
+      $('langUrBtn').setAttribute('aria-pressed', String(isUr));
+      $('langEnBtn').setAttribute('aria-pressed', String(!isUr));
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      updateWhatsappLink($('generatedCodeText').textContent);
+      renderCodes();
+      renderDevices();
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'ur';
+      safeStorageSet('localStorage', LANG_KEY, currentLang);
+      applyLanguage();
+    }
+
+    function updateWhatsappLink(generated) {
+      if (!generated) return;
+      const text = currentLang === 'ur'
+        ? `السلام علیکم،\nدارالعملیات کے لیے آپ کا اسٹوڈنٹ کوڈ:\n*${generated}*\n\nایپ کھول کر اسٹوڈنٹ کوڈ باکس میں یہ کوڈ درج کریں اور "تصدیق" پر کلک کریں۔`
+        : `Assalamu Alaikum,\nYour Darul Amliyat Student Code is: *${generated}*\n\nOpen the Darul Amliyat app, enter this code in the Student Code box, and tap Apply.`;
+      $('shareWhatsappBtn').href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+
+    applyLanguage();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const rememberedSecret = safeStorageGet('localStorage', REMEMBERED_SECRET_KEY);
+      if (rememberedSecret && $('rememberPassword')) {
+        $('rememberPassword').checked = true;
+      }
+      const savedSecret = safeStorageGet('sessionStorage', SECRET_KEY) || rememberedSecret;
+      if (savedSecret) {
+        $('adminSecret').value = savedSecret;
+        connectAdmin(true);
+      }
+
+      $('langSwitch').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-lang]');
+        if (btn) setLanguage(btn.dataset.lang);
+      });
+      $('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        connectAdmin(false);
+      });
+      $('logoutBtn').addEventListener('click', () => logout(false));
+      $('codeType').addEventListener('change', onCodeTypeChange);
+      $('createBtn').addEventListener('click', createCode);
+      $('refreshBtn').addEventListener('click', () => loadData(getActiveSearchQuery()));
+      $('copyGeneratedBtn').addEventListener('click', copyGenerated);
+      $('tabCodesBtn').addEventListener('click', () => switchTab('codes'));
+      $('tabDevicesBtn').addEventListener('click', () => switchTab('devices'));
+
+      $('codeSearch').addEventListener('input', () => scheduleServerSearch('codes'));
+      $('deviceSearch').addEventListener('input', () => scheduleServerSearch('devices'));
+
+      // Delegated click handlers (zero inline onclick XSS vectors)
+      $('codesBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="toggle_code"]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const isActive = btn.dataset.nextActive === 'true';
+        if (!isActive && !window.confirm(t('confirmDisableCode'))) {
+          return;
+        }
+        toggleCode(id, isActive);
+      });
+
+      $('devicesBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="update_device"]');
+        if (!btn) return;
+        const deviceId = btn.dataset.deviceId;
+        const mode = btn.dataset.mode;
+        if (mode === 'revoke' && !window.confirm(`${t('confirmRevokeDevice')}${deviceId}${t('questionMark')}`)) {
+          return;
+        }
+        if (mode === 'free_forever' && !window.confirm(`${t('confirmFreeForeverDevice')}${deviceId}${t('questionMark')}`)) {
+          return;
+        }
+        updateDevice(deviceId, mode);
+      });
+    });
+
+    function getActiveSearchQuery() {
+      const raw = activeTab === 'codes' ? $('codeSearch').value : $('deviceSearch').value;
+      return raw.trim();
+    }
+
+    function scheduleServerSearch(tab) {
+      if (tab === 'codes') renderCodes();
+      else renderDevices();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        loadData(getActiveSearchQuery());
+      }, 350);
+    }
+
+    function onCodeTypeChange() {
+      const tVal = $('codeType').value;
+      $('durationDaysWrap').classList.toggle('hidden', tVal !== 'timed_free');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const showCodes = tab === 'codes';
+      $('codesSection').classList.toggle('hidden', !showCodes);
+      $('devicesSection').classList.toggle('hidden', showCodes);
+      $('tabCodesBtn').className = showCodes ? 'btn btn-primary' : 'btn btn-ghost';
+      $('tabDevicesBtn').className = !showCodes ? 'btn btn-primary' : 'btn btn-ghost';
+      const activeQuery = getActiveSearchQuery();
+      if (activeQuery !== lastLoadedSearch) {
+        void loadData(activeQuery);
+      }
+    }
+
+    function formatAdminError(status, rawMsg) {
+      const msg = String(rawMsg || '');
+      if (status === 401 || /^unauthorized$/i.test(msg)) return t('errUnauthorized');
+      if (status === 429 || /too many failed/i.test(msg)) return t('errLockedOut');
+      if (/duplicate key|unique constraint|already exists/i.test(msg)) return t('errDuplicateCode');
+      if (/4-64 valid characters/i.test(msg)) return t('errInvalidCode');
+      return msg || `Request failed (${status})`;
+    }
+
+    async function callAdmin(payload) {
+      const secret = $('adminSecret').value.trim();
+      if (!secret) {
+        const missingErr = new Error(t('missingCredentials'));
+        missingErr.status = 400;
+        throw missingErr;
+      }
+
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/admin-codes`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-secret': secret,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const apiErr = new Error(formatAdminError(res.status, data.error));
+        apiErr.status = res.status;
+        throw apiErr;
+      }
+      return data;
+    }
+
+    async function connectAdmin(silent = false) {
+      const status = $('loginStatus');
+      const loginBtn = $('loginBtn');
+      if (loginBtn) loginBtn.disabled = true;
+      status.style.color = '#94a3b8';
+      status.textContent = t('connecting');
+      try {
+        await callAdmin({ action: 'ping' });
+        const secret = $('adminSecret').value.trim();
+        const username = ($('adminUsername')?.value || '').trim() || 'darul-amliyat-admin';
+        safeStorageSet('sessionStorage', SECRET_KEY, secret);
+        if ($('rememberPassword')?.checked) {
+          safeStorageSet('localStorage', REMEMBERED_SECRET_KEY, secret);
+        } else {
+          safeStorageRemove('localStorage', REMEMBERED_SECRET_KEY);
+        }
+        if (!silent && typeof window.PasswordCredential === 'function' && navigator.credentials && typeof navigator.credentials.store === 'function') {
+          try {
+            const cred = new window.PasswordCredential({
+              id: username,
+              name: 'Darul Amliyat Admin',
+              password: secret,
+            });
+            await navigator.credentials.store(cred);
+          } catch {}
+        }
+        // Signal successful SPA auth to Safari/Firefox/Chromium password managers
+        $('loginCard').classList.add('hidden');
+        $('dashboard').classList.remove('hidden');
+        $('logoutBtn').classList.remove('hidden');
+        if (window.location.search !== '?view=dashboard') {
+          try { window.history.pushState({ view: 'dashboard' }, '', '?view=dashboard'); } catch {}
+        }
+        status.textContent = '';
+        await loadData();
+      } catch (err) {
+        if (silent && err.status === 401) {
+          safeStorageRemove('sessionStorage', SECRET_KEY);
+          safeStorageRemove('localStorage', REMEMBERED_SECRET_KEY);
+          if ($('rememberPassword')) $('rememberPassword').checked = false;
+          $('adminSecret').value = '';
+          status.textContent = '';
+        } else {
+          status.style.color = '#fca5a5';
+          status.textContent = err.message;
+        }
+      } finally {
+        if (loginBtn) loginBtn.disabled = false;
+      }
+    }
+
+    function logout(skipHistoryReplace = false) {
+      clearTimeout(searchTimer);
+      safeStorageRemove('sessionStorage', SECRET_KEY);
+      safeStorageRemove('localStorage', REMEMBERED_SECRET_KEY);
+      state = { codes: [], devices: [] };
+      lastLoadedSearch = '';
+      if ($('adminUsername')) $('adminUsername').value = 'darul-amliyat-admin';
+      if ($('rememberPassword')) $('rememberPassword').checked = false;
+      $('adminSecret').value = '';
+      $('codeSearch').value = '';
+      $('deviceSearch').value = '';
+      $('generatedCodeText').textContent = '';
+      $('generatedBox').classList.add('hidden');
+      $('shareWhatsappBtn').removeAttribute('href');
+      $('actionStatus').textContent = '';
+      $('statActiveCodes').textContent = '0';
+      $('statTotalUses').textContent = '0';
+      $('statApprovedDevices').textContent = '0';
+      $('statActivePasses').textContent = '0';
+      $('codesBody').innerHTML = '';
+      $('devicesBody').innerHTML = '';
+      $('dashboard').classList.add('hidden');
+      $('logoutBtn').classList.add('hidden');
+      $('loginCard').classList.remove('hidden');
+      if (!skipHistoryReplace && (window.location.search === '?view=dashboard' || window.location.hash === '#dashboard')) {
+        try { window.history.replaceState({}, '', window.location.pathname); } catch {}
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      if (window.location.search !== '?view=dashboard' && !$('dashboard').classList.contains('hidden')) {
+        logout(true);
+      }
+    });
+
+    async function loadData(search = '') {
+      const status = $('actionStatus');
+      status.style.color = '#94a3b8';
+      status.textContent = t('loading');
+      try {
+        const data = await callAdmin({ action: 'list', search });
+        lastLoadedSearch = search;
+        state.codes = data.codes || [];
+        state.devices = data.devices || [];
+        if (!search) updateStats();
+        renderCodes();
+        renderDevices();
+        status.textContent = '';
+      } catch (err) {
+        status.style.color = '#fca5a5';
+        status.textContent = err.message;
+      }
+    }
+
+    function updateStats() {
+      const activeCodes = state.codes.filter((c) => c.is_active).length;
+      const totalUses = state.codes.reduce((sum, c) => sum + (Number(c.uses_count) || 0), 0);
+      const approvedDevices = state.devices.filter((d) => d.is_purchase_approved).length;
+      const activePasses = state.devices.filter(
+        (d) =>
+          (d.entitlement_status === 'student' || d.entitlement_status === 'paid') &&
+          (!d.entitlement_expires_at || Date.parse(d.entitlement_expires_at) > Date.now()),
+      ).length;
+
+      $('statActiveCodes').textContent = String(activeCodes);
+      $('statTotalUses').textContent = String(totalUses);
+      $('statApprovedDevices').textContent = String(approvedDevices);
+      $('statActivePasses').textContent = String(activePasses);
+    }
+
+    async function createCode() {
+      const status = $('actionStatus');
+      const btn = $('createBtn');
+      btn.disabled = true;
+      status.style.color = '#94a3b8';
+      status.textContent = t('generating');
+      try {
+        const codeType = $('codeType').value;
+        const payload = {
+          action: 'create',
+          codeType,
+          studentLabel: $('studentLabel').value.trim(),
+          maxUses: Number($('maxUses').value) || 1,
+          customCode: $('customCode').value.trim(),
+          durationDays: codeType === 'timed_free' ? (Number($('durationDays').value) || 30) : null,
+        };
+        const res = await callAdmin(payload);
+        if (res.code?.code) {
+          const generated = res.code.code;
+          $('generatedCodeText').textContent = generated;
+          updateWhatsappLink(generated);
+          $('generatedBox').classList.remove('hidden');
+          $('customCode').value = '';
+          $('studentLabel').value = '';
+        }
+        status.style.color = '#6ee7b7';
+        status.textContent = t('codeCreated');
+        await loadData(getActiveSearchQuery());
+      } catch (err) {
+        status.style.color = '#fca5a5';
+        status.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function copyGenerated() {
+      const code = $('generatedCodeText').textContent;
+      if (!code) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+        } else {
+          throw new Error('Clipboard API unavailable');
+        }
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, code.length);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      $('actionStatus').style.color = '#6ee7b7';
+      $('actionStatus').textContent = `${t('copiedPrefix')}${code}`;
+    }
+
+    async function toggleCode(id, isActive) {
+      try {
+        await callAdmin({ action: 'toggle_code', id, isActive, revokeLinkedDevices: !isActive });
+        await loadData(getActiveSearchQuery());
+      } catch (err) {
+        window.alert(err.message);
+      }
+    }
+
+    async function updateDevice(deviceId, mode) {
+      try {
+        await callAdmin({ action: 'update_device', deviceId, mode });
+        await loadData(getActiveSearchQuery());
+      } catch (err) {
+        window.alert(err.message);
+      }
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderCodes() {
+      const q = $('codeSearch').value.trim().toLowerCase();
+      const rows = state.codes.filter((c) =>
+        !q || c.code.toLowerCase().includes(q) || (c.student_label || '').toLowerCase().includes(q)
+      );
+      $('codesBody').innerHTML = rows.map((c) => {
+        const typeBadge = c.code_type === 'free_forever'
+          ? `<span class="badge b-emerald">${esc(t('badgeFreeForever'))}</span>`
+          : c.code_type === 'timed_free'
+            ? `<span class="badge b-indigo">${esc(c.duration_days || 30)}${esc(t('badgeTimedFreeSuffix'))}</span>`
+            : `<span class="badge b-amber">${esc(t('badgePayGate'))}</span>`;
+        const statusBadge = c.is_active
+          ? `<span class="badge b-emerald">${esc(t('badgeActive'))}</span>`
+          : `<span class="badge b-rose">${esc(t('badgeDisabled'))}</span>`;
+        return `
+          <tr>
+            <td data-label="${esc(t('colCode'))}"><strong class="ltr-isolate notranslate" translate="no">${esc(c.code)}</strong></td>
+            <td data-label="${esc(t('colType'))}">${typeBadge}</td>
+            <td data-label="${esc(t('colStudent'))}">${esc(c.student_label || '—')}</td>
+            <td data-label="${esc(t('colUses'))}" class="ltr-isolate">${esc(c.uses_count)} / ${esc(c.max_uses)}</td>
+            <td data-label="${esc(t('colStatus'))}">${statusBadge}</td>
+            <td>
+              <div class="actions-cell">
+                ${c.is_active
+                  ? `<button type="button" class="btn btn-danger" data-action="toggle_code" data-id="${esc(c.id)}" data-next-active="false">${esc(t('btnDisableRevoke'))}</button>`
+                  : `<button type="button" class="btn btn-ghost" data-action="toggle_code" data-id="${esc(c.id)}" data-next-active="true">${esc(t('btnReenable'))}</button>`}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="6" style="color:#94a3b8;">${esc(t('noCodes'))}</td></tr>`;
+    }
+
+    function renderDevices() {
+      const q = $('deviceSearch').value.trim().toLowerCase();
+      const rows = state.devices.filter((d) =>
+        !q || d.device_id.toLowerCase().includes(q) || (d.student_code || '').toLowerCase().includes(q)
+      );
+      $('devicesBody').innerHTML = rows.map((d) => {
+        const statusLabel = d.entitlement_status === 'student'
+          ? t('statusStudent')
+          : d.entitlement_status === 'paid'
+            ? t('statusPaid')
+            : d.entitlement_status === 'revoked'
+              ? t('statusRevoked')
+              : t('statusFree');
+        const st = d.entitlement_status === 'student' || d.entitlement_status === 'paid'
+          ? `<span class="badge b-emerald">${esc(statusLabel)}</span>`
+          : d.entitlement_status === 'revoked'
+            ? `<span class="badge b-rose">${esc(statusLabel)}</span>`
+            : `<span class="badge b-indigo">${esc(statusLabel)}</span>`;
+        const sourceMap = {
+          student_code: t('sourceStudentCode'),
+          play_billing: t('sourcePlayBilling'),
+          whitelist: t('sourceWhitelist'),
+          none: t('sourceNone'),
+        };
+        const sourceLabel = sourceMap[d.entitlement_source] || d.entitlement_source || t('sourceNone');
+        const seen = d.last_seen_at ? new Date(d.last_seen_at).toLocaleString() : '—';
+        return `
+          <tr>
+            <td data-label="${esc(t('colDeviceId'))}" class="ltr-isolate notranslate" translate="no" style="font-family:monospace; font-size:12px;">${esc(d.device_id)}</td>
+            <td data-label="${esc(t('colStatus'))}">${st}</td>
+            <td data-label="${esc(t('colSource'))}">${esc(sourceLabel)}${d.student_code ? ` <span class="ltr-isolate notranslate" translate="no">(${esc(d.student_code)})</span>` : ''}</td>
+            <td data-label="${esc(t('colApproved'))}">${d.is_purchase_approved ? `<span class="badge b-emerald">${esc(t('yes'))}</span>` : `<span class="badge b-rose">${esc(t('no'))}</span>`}</td>
+            <td data-label="${esc(t('colLastSeen'))}" class="ltr-isolate" style="font-size:12px; color:#94a3b8;">${esc(seen)}</td>
+            <td>
+              <div class="actions-cell">
+                <button type="button" class="btn btn-primary" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="free_forever">${esc(t('btnFreeForever'))}</button>
+                <button type="button" class="btn btn-amber" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="approve_purchase">${esc(t('btnApprovePay'))}</button>
+                <button type="button" class="btn btn-danger" data-action="update_device" data-device-id="${esc(d.device_id)}" data-mode="revoke">${esc(t('btnRevoke'))}</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') || `<tr><td colspan="6" style="color:#94a3b8;">${esc(t('noDevices'))}</td></tr>`;
+    }
+  </script>
+</body>
+</html>
